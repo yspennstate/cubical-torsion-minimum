@@ -1,0 +1,82 @@
+[
+  {
+    "side": [
+      1,
+      1,
+      1,
+      3
+    ],
+    "assembled": 640,
+    "pass_cuts": 640,
+    "rationally_independent": 0,
+    "aux": {}
+  },
+  {
+    "side": [
+      1,
+      1,
+      2,
+      3
+    ],
+    "assembled": 1472,
+    "pass_cuts": 0,
+    "rationally_independent": 0,
+    "aux": {}
+  },
+  {
+    "side": [
+      1,
+      2,
+      2,
+      3
+    ],
+    "assembled": 3360,
+    "pass_cuts": 0,
+    "rationally_independent": 0,
+    "aux": {}
+  },
+  {
+    "side": [
+      1,
+      1,
+      3,
+      3
+    ],
+    "assembled": 2320,
+    "pass_cuts": 0,
+    "rationally_independent": 0,
+    "aux": {}
+  },
+  {
+    "side": [
+      1,
+      2,
+      2,
+      2
+    ],
+    "assembled": 218920,
+    "pass_cuts": 8080,
+    "rationally_independent": 0,
+    "aux": {
+      "curves": 480,
+      "closed": 16,
+      "ordered_pairs": 68796
+    }
+  },
+  {
+    "side": [
+      2,
+      2,
+      2,
+      2
+    ],
+    "assembled": 330544,
+    "pass_cuts": 12800,
+    "rationally_independent": 0,
+    "aux": {
+      "curves": 164,
+      "closed": 256,
+      "ordered_pairs": 26896
+    }
+  }
+]

@@ -1,0 +1,121 @@
+{
+  "f_vector": [
+    25,
+    48,
+    24
+  ],
+  "euler_characteristic": 1,
+  "vertex_links": "cycles",
+  "dual": "connected, inconsistent orientation",
+  "defect": 48,
+  "matrices": {
+    "original": {
+      "rows": 48,
+      "columns": 24,
+      "rank": 24,
+      "smith": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2
+      ]
+    },
+    "0": {
+      "rows": 32,
+      "columns": 16,
+      "rank": 16,
+      "smith": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2
+      ]
+    },
+    "1": {
+      "rows": 28,
+      "columns": 14,
+      "rank": 14,
+      "smith": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2
+      ]
+    },
+    "2": {
+      "rows": 16,
+      "columns": 8,
+      "rank": 8,
+      "smith": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2
+      ]
+    },
+    "3": {
+      "rows": 20,
+      "columns": 10,
+      "rank": 10,
+      "smith": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2
+      ]
+    }
+  },
+  "faces_sha256": "5f05ee11f0e93e959d08c45d4614b73f3e658233a17b1bd6619cb007756ab358"
+}

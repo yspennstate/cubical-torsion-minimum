@@ -1,0 +1,589 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.08in,headheight=14pt]{geometry}
+\usepackage{xcolor}
+\definecolor{linkink}{RGB}{17,76,100}
+\usepackage[colorlinks=true,allcolors=linkink,pdfdisplaydoctitle=true]{hyperref}
+\hypersetup{pdftitle={Twenty-four squares for torsion in the four-dimensional grid},
+ pdfsubject={Cubical topology, 29 December 2026}}
+\usepackage{booktabs,tikz}
+\definecolor{seablue}{RGB}{13,89,114}
+\definecolor{clay}{RGB}{169,71,37}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+\title[The minimum size for cubical torsion]{Twenty-four squares for torsion in the four-dimensional grid}
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School
+of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel}
+\date{29 December 2026}
+\keywords{Cubical complex, integer lattice, torsion, real projective plane}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\bd}{\partial}
+\newcommand{\wt}[1]{\lvert #1\rvert}
+\newcommand{\rank}{\operatorname{rank}}
+\begin{document}
+\begin{abstract}
+Among finite families of coordinate unit squares in the four-dimensional
+integer grid, the smallest with torsion in first integral homology has
+24 squares. Up to grid isometry there is exactly one such family of that
+size. It is a real projective plane, with 25 vertices and 48 edges.
+We allow arbitrary incidences along edges and at vertices.
+A cut with only four crossing squares would split a smallest obstruction
+into two rational fillings. Excluding such cuts leaves a small list of
+boxes. We give exact finite calculations for the prime two and a
+separate exclusion for all odd primes at once.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:min}
+How few squares can carry torsion? We prove that the answer in the
+four-dimensional grid is 24. The freedom to attach more than two
+squares along an edge gives no smaller example.
+
+\subsection*{Notation}
+Let $B$ be a finite family of distinct coordinate unit squares with
+vertices in $\Z^4$. Write $K_B$ for the complex of these squares and
+their faces. Write $H_1$ for first homology. Let $D_B$ send each square to its signed boundary in the
+free abelian group on its edges. Choose either orientation for each cell.
+
+\begin{theorem}\label{thm:main}
+If $H_1(K_B;\Z)$ has nonzero torsion, then $\wt B\ge24$.
+At equality, $B$ is the family of Section~\ref{sec:witness}, up to
+translation, reflection in coordinate hyperplanes and permutation of
+the axes. Its only nonunit invariant factor in $D_B$ is $2$.
+\end{theorem}
+
+In particular, giving any set of 23 squares arbitrary additional
+vertices and edges cannot produce torsion in its first homology.
+By cellular homology~\cite[Theorem~2.35]{Hatcher}, the torsion subgroup is unchanged on passing from $H_1(K_B;\Z)$
+to the cokernel of $D_B$, since the quotient is the image of the
+edge boundary map and is free. Thus the problem can be read directly
+from the integral boundary matrix. For any prime $p$, a nonzero
+invariant factor is divisible by $p$ exactly when
+\begin{equation}\label{eq:drop}
+       \rank_{\mathbb F_p}D_B<\rank_{\Q}D_B .
+\end{equation}
+
+A gridded real projective plane in $\mathbb R^4$ with 30 squares
+was given by D\'iaz, Hinojosa and Verjovsky~\cite[Lemma~3.2]{DHV}.
+That construction gives an upper bound. Even an optimal construction
+among surfaces would leave open the possibility of a smaller singular
+complex. To bound the size of the search, we show that a section of
+length four would give rational fillings on both sides of the cut.
+
+\subsection*{Plan of the proof}
+Section~\ref{sec:witness} gives the example. Sections~\ref{sec:cuts}
+and~\ref{sec:computation} establish minimality for $p=2$.
+Section~\ref{sec:equal} classifies equality. Section~\ref{sec:odd}
+finishes the proof by excluding odd torsion on every support of
+size at most 24.
+\section{A witness}\label{sec:witness}
+\subsection*{The squares}
+Number the coordinate axes from 0 to 3. Let $e_i$ denote the
+$i$th coordinate vector. In the table, $ij$ stands for
+the active axes and $p$ for the four coordinates of the lower corner.
+The square is $p+[0,1]e_i+[0,1]e_j$.
+
+\begin{center}
+\small
+\begin{tabular}{@{}cl@{}}
+\toprule
+Axes & Lower corners\\
+\midrule
+01 & \texttt{0001}\quad \texttt{0011} \\
+02 & \texttt{0002}\quad \texttt{0011}\quad \texttt{0012}\quad \texttt{0101} \\
+03 & \texttt{0001}\quad \texttt{0021} \\
+12 & \texttt{0000}\quad \texttt{0010}\quad \texttt{0012}\quad \texttt{1001} \\
+13 & \texttt{0000}\quad \texttt{0011}\quad \texttt{0020}\quad \texttt{0021} \\
+23 & \texttt{0000}\quad \texttt{0001}\quad \texttt{0010}\quad \texttt{0100}\quad \texttt{0110}\quad \texttt{0111}\quad \texttt{1001}\quad \texttt{1011} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.69cm,y=.54cm,font=\small]
+\foreach \t/\axes/\nx/\ny/\entries in {0/01/1/1/{0/0/2},3/02/1/2/{0/0/2,0/1/2},6/03/1/2/{0/0/0,0/1/2},9/12/1/2/{0/0/2,0/1/2},12/13/1/2/{0/0/2,0/1/2},15/23/2/2/{0/0/2,0/1/2,1/0/2,1/1/2}}{
+  \begin{scope}[shift={(\t,0)}]
+  \foreach \i/\j/\v in \entries {
+    \pgfmathtruncatemacro{\tone}{\v*11+5}
+    \filldraw[draw=seablue,fill=seablue!\tone] (\i,\j) rectangle ++(1,1);
+    \node at (\i+.5,\j+.5) {\v};
+  }
+  \node at (\nx/2,-.55) {\texttt{\axes}};
+  \end{scope}
+}
+\end{tikzpicture}
+\caption{Each panel projects the corresponding row of the table to
+its two active coordinates. The first coordinate increases to the
+right and the second upward. The entries count squares, including
+overlap after projection. Their sum is 24.}\label{fig:panels}
+\end{figure}
+
+\subsection*{The signed boundary}
+Each edge occurs twice. Connect squares sharing an edge to form the
+dual graph. The graph is connected. Here is a short obstruction to
+orienting the squares consistently. Orient the edges by their positive
+axes and squares by their ordered axes. For consecutive squares
+$f,g$ incident at $e$, the equation at the edge forces
+\[
+    c_g=-[e:f][e:g]\,c_f ,
+\]
+where brackets denote signed incidence. Write $p/ij$ for a square.
+On the following closed walk, the successive multipliers are
+$-1,+1,+1,+1,+1,+1$.
+\begin{center}
+\small\ttfamily
+0001/23 \(\to\) 0001/03 \(\to\) 1001/23 \(\to\) 1001/12\\
+\(\to\) 0011/01 \(\to\) 0011/13 \(\to\) 0001/23.
+\end{center}
+Over $\Q$ all coefficients must vanish by connectedness. Over $\F$
+the constant vector works. In fact eliminating along a spanning tree
+of the dual graph gives 23 unit pivots, and the remaining equations
+are either zero or twice a generator, up to sign. The walk ensures
+the latter occurs. Thus the invariant factors are $1^{23},2$.
+
+There are 25 vertices and 48 edges. At each vertex, the link is the graph on its
+incident edges joining the pairs in common squares. Each link is a single cycle.
+Consequently the family is a connected closed surface of Euler
+characteristic $25-48+24=1$, hence a real projective plane~\cite[Theorem~2.1]{Putman}. The
+verification of the boundary matrix above does not require surface
+classification. The file \texttt{verify\_surface.py} checks the
+incidences, links and integer reduction. The walk and the separate
+coordinate list obtained independently are checked by
+\texttt{orbit.py}.
+
+\subsection*{Reduction to a cycle}
+Call a set of squares a $p$-obstruction if its columns are independent
+over $\Q$ and admit a relation over $\mathbb F_p$ with every
+coefficient nonzero. When \eqref{eq:drop} holds, select a rational
+basis of the columns. It is dependent modulo $p$. The support of a
+nontrivial relation on this basis is a $p$-obstruction. Conversely any
+$p$-obstruction, taken as a family on its own, satisfies \eqref{eq:drop}.
+A minimizer for a fixed prime must itself be such an obstruction.
+For $p=2$ the relation says that each edge occurs an even number of
+times. We call this a binary cycle.
+\section{Cuts in a smallest obstruction}\label{sec:cuts}
+\subsection*{The size of a section}
+Suppose a smallest $2$-obstruction $B$ has $m<24$ squares. The bounding
+grid box is contractible, so every binary cycle is a sum of boundaries
+of 3-cubes. Thus $m$ is even and $m\le22$. In three or fewer
+dimensions such a cycle cannot be an obstruction. Indeed, in a
+three-dimensional box, orient the filling cubes coherently and sum
+them over the integers with coefficient one. Each square has at most
+two incident cubes. The interior terms cancel and the boundary is a
+nonzero rational cycle supported on exactly the given squares.
+Hence all four widths $w_i$ of the bounding box are positive.
+
+The squares are connected across shared edges. Otherwise any component
+is a smaller obstruction. At each intermediate half-integer level in
+direction $i$, the crossing squares cut out a nonempty graph of unit
+edges in the three remaining coordinates. Nonemptiness follows from
+the choice of box and connectedness. Every degree is even by the
+binary boundary equation on the edges parallel to $i$. Thus the
+section is a union of edge-disjoint simple cycles in a bipartite grid.
+Its length is even and at least four.
+
+\begin{lemma}\label{lem:cut}
+Every such section has length at least six.
+\end{lemma}
+\begin{proof}
+A four-edge section is the boundary of a unit square. Let $H$ be
+the squares lying entirely on one side and $F$ the copy of that
+unit square in the nearest integral layer on this side. The boundary
+of $H$ over $\F$ is $\bd F$, since the only missing incidences there
+are the ends of the four crossing squares.
+
+Over $\Q$ the columns of $H$ span $\bd F$. This holds directly
+if $F\in H$. Otherwise $H\cup\{F\}$ is a nonempty binary cycle with
+at most $m-3$ squares. Minimality forces a rational dependence, and
+the coefficient of $F$ must be nonzero because $H$ is independent.
+The same argument applies on the other side. Join the two rational
+fillings with the four oriented crossing squares. This is a nonzero
+rational cycle supported on $B$, a contradiction.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.86cm,y=.57cm,line join=round,font=\small]
+\fill[seablue!11] (0,0)--(5,0)--(6,1.2)--(1,1.2)--cycle;
+\fill[seablue!18] (1,1.2)--(6,1.2)--(6,2.7)--(1,2.7)--cycle;
+\foreach \x in {0,5} {
+ \draw[thick,seablue,fill=seablue!14,fill opacity=.5] (\x,0)--++(1,1.2)--++(0,1.5)--++(-1,-1.2)--cycle;
+}
+\foreach \i/\j in {0/0,0/1.5,1/1.2,1/2.7}{\draw[seablue] (\i,\j)--++(5,0);}
+\draw[very thick,clay] (2.5,0)--++(1,1.2)--++(0,1.5)--++(-1,-1.2)--cycle;
+\node[left] at (0,.75) {$\partial F_-$};
+\node[right] at (6,1.95) {$\partial F_+$};
+\node[above,clay] at (3.25,2.8) {four-edge section};
+\end{tikzpicture}
+\caption{The four crossing faces form a band. A rational filling of
+each end rim, with opposite orientations, closes the band. Neither cap
+has to belong to the given family. The picture stretches the direction
+of the cut.}\label{fig:cut}
+\end{figure}
+
+\subsection*{Bounding the widths}
+Each square crosses exactly one cut for each active axis, whence
+\begin{equation}\label{eq:budget}
+       6\sum_i w_i\le 2m\le44 .
+\end{equation}
+In a direction of width $w$, the squares in each extreme layer
+have binary boundary equal to the adjacent section, so each layer
+contains at least two squares. Counting these and the crossing
+squares gives $m\ge6w+4$. Equality with $w=3$ is the only possibility
+for $w\ge3$. Then there are three length-six sections and no interior
+horizontal squares. The sections coincide after translation, by the
+boundary equations at the two intermediate levels. At each end the
+two squares share an edge, since their boundary has length six. They
+orient to give a filling of the same simple six-cycle. Joining them
+by the three bands of crossing squares again contradicts independence.
+Thus every width is one or two.
+
+\section{Two finite calculations}\label{sec:computation}
+By \eqref{eq:budget}, up to permutation we are left with a subbox of
+$1\times1\times2\times2$ or the full box $1\times2\times2\times2$.
+Here are the exact computations used to finish the proof.
+
+\subsection*{At most two directions of width two}
+There are 84 edges and 73 squares in the first box. Binary elimination
+gives boundary rank 49. Eliminating the boundaries of the 3-cubes
+gives 24 independent cycles, a basis by dimension. The code checks
+the boundary of each basis vector. Enumerate the $2^{24}-1$ nonzero
+sums in binary reflected Gray order. At step $n$, toggle basis
+vector $1+\nu_2(n)$, numbered starting at one. For each sum of
+weight at most 24, test independence of its signed columns over
+$\Q$. Eliminate a pivot entry $b$ using an earlier pivot $a$ by
+replacing the incoming column $v$ by $av-bu$, where $u$ is the
+pivot column. This uses exact integers and preserves dependence on
+the preceding columns.
+
+\begin{center}
+\small
+\begin{tabular}{@{}crr@{\qquad\qquad}crr@{}}
+\toprule
+Size & Cycles & Independent & Size & Cycles & Independent\\
+\midrule
+6  & 28     & 0 & 18 & 6,588  & 0\\
+10 & 118    & 0 & 20 & 15,809 & 0\\
+12 & 420    & 0 & 22 & 41,772 & 0\\
+14 & 568    & 0 & 24 & 93,518 & 64\\
+16 & 2,716  & 0 &    &        & \\
+\bottomrule
+\end{tabular}
+\end{center}
+All unlisted sizes through 24 have zero counts. The 64 masks obtained
+are exactly the images of the displayed example under coordinate
+reflections and the independent permutations of the two short and two
+long axes. The full masks are in \texttt{box\_result.json}.
+
+\subsection*{Three directions of width two}
+Now $m=22$ by \eqref{eq:budget} and evenness. The seven cuts have lengths
+six except for one of length eight. Choose a width-two direction with
+two length-six sections and put it last. The other three sides are
+$1,2,2$. Let $H_0,H_1,H_2$ be the horizontal layers translated into
+this three-dimensional box. If $a,b$ are the two sections then
+\[
+  \bd H_0=a,\qquad \bd H_1=a+b,\qquad \bd H_2=b
+  \quad\text{over }\F,\qquad \sum_t\wt{H_t}=10.
+\]
+Each end has at least two faces, hence no layer has more than eight.
+Group the subsets of at most eight of the 20 possible horizontal
+squares by binary boundary and size. For every ordered pair of
+six-edge end boundaries and every allowed size triple, take the
+Cartesian product of the three corresponding groups. The crossing
+squares are uniquely prescribed. There are 78 possible end boundaries
+and 26,264 assembled triples. None has all seven cuts of length at
+least six. This contradicts Lemma~\ref{lem:cut}. Thus $24$ is the minimum for $p=2$.
+
+\section{Equality for the prime two}\label{sec:equal}
+Every $2$-obstruction of size 24 is now minimal. The proof of
+Lemma~\ref{lem:cut} applies unchanged. We have $\sum w_i\le8$,
+and $6w_i+4\le24$ gives $w_i\le3$. The smaller box computation in
+Section~\ref{sec:computation} covers the three possibilities contained
+in $1\times1\times2\times2$. It remains to check the six rows below.
+We use four digits for the side lengths, with the last axis vertical.
+
+\begin{center}
+\small
+\begin{tabular}{@{}crrrr@{}}
+\toprule
+Box & Vertical bound & Assembled & All cuts pass & Independent over $\Q$\\
+\midrule
+1113 & 20 & 640 & 640 & 0\\
+1123 & 20 & 1,472 & 0 & 0\\
+1223 & 18 & 3,360 & 0 & 0\\
+1133 & 18 & 2,320 & 0 & 0\\
+1222 & 14 & 218,920 & 8,080 & 0\\
+2222 & 12 & 330,544 & 12,800 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.91cm,y=.55cm,font=\small]
+\foreach \x/\layer in {0/0,4/1,8/2}{
+ \draw[very thick,seablue] (\x,0)--(\x,2);
+ \node[below] at (\x,0) {$H_\layer$};
+}
+\foreach \y in {.35,1.65}{\draw[clay,thick] (0,\y)--(8,\y);}
+\node at (2,1) {$a$};
+\node at (6,1) {$b$};
+\node[above] at (0,2) {$a$};
+\node[above] at (4,2) {$a+b$};
+\node[above] at (8,2) {$b$};
+\end{tikzpicture}
+\caption{At height two the sections $a$ and $b$ determine all
+vertical squares. Above each blue layer is its required binary
+boundary. Each filling can vary by a closed horizontal chain.}\label{fig:layers}
+\end{figure}
+
+The vertical bound counts squares using the last axis. The end
+layers cost at least four horizontal squares in total. If the sum
+of the widths is eight then all sections have length six. In box
+1222 choose the least expensive of the three long axes as vertical.
+Its cost is at most $(48-6)/3=14$, by summing the section lengths.
+
+\subsection*{Height three}
+At most six horizontal squares occur in the four layers
+$H_0,\ldots,H_3$. Enumerate two to four faces in each end layer and
+zero to two in each middle layer. The vertical sections after levels
+$0,1,2$ have respective binary edge masks
+\[
+   \bd H_0,\qquad \bd(H_0+H_1),\qquad \bd(H_0+H_1+H_2)=\bd H_3 .
+\]
+The equalities follow successively at each horizontal row. They fix
+all the vertical squares. Keep assemblies of area 24 obeying the
+vertical bound and the minimum length of each vertical section.
+
+\subsection*{Height two}
+In box 1222 the successive lengths are six or eight and total at
+most 14. Enumerate the span of the horizontal boundary columns and
+keep all masks of these lengths. In box 2222 every section is a
+simple six-cycle. A decomposition into edge-disjoint simple cycles cannot contain two
+cycles of total length six. Starting at the least vertex of a
+six-cycle and taking all simple paths of length five with an edge
+back to the start gives 164 distinct masks. For each ordered pair
+$a,b$ of sections obtain one filling of each by binary elimination.
+Their sum fills $a+b$. Vary the three fillings independently by the
+kernel of the horizontal boundary, of size 16 for 1222 and 256 for
+2222. Keep end sizes at least two and total area 24.
+
+In all six rows the next filter tests the cuts in the other three
+directions. Exact integer elimination on every survivor gives the last
+column. Thus there is only the one orbit already found.
+\section{Odd primes}\label{sec:odd}
+Fix an odd prime $p$. Suppose that a smallest $p$-obstruction $B$
+has $m\le24$ squares. Its columns must be independent over $\F$.
+Otherwise a binary cycle among them is a $2$-obstruction and so uses
+all 24 squares. Its only nonunit invariant factor is 2 by
+Section~\ref{sec:equal}, a contradiction.
+
+Again $B$ is connected across edges. In three dimensions lift the
+coefficients of a filling by 3-cubes to integers in
+$\{0,\ldots,p-1\}$. The difference across a square vanishes over
+$\Z$ precisely when it vanished modulo $p$. The integral boundary
+would therefore be a nonzero rational cycle on $B$, so all four
+widths are positive. Each section supports a flow over $\mathbb F_p$
+nonzero on every one of its edges. In particular it has no vertex
+of degree one. A four-edge section is a square rim with a single
+scalar coefficient up to orientation. Both caps lie in the respective
+rational spans by the proof of Lemma~\ref{lem:cut}, using minimality for
+this $p$. A fifth edge cannot be added to a four-cycle without a
+free endpoint, since the grid is bipartite. Thus every section
+has length at least six. We retain $\sum w_i\le8$ and $w_i\le3$.
+
+If the sum is eight then every section has six edges and is a
+simple cycle. Indeed a simple bipartite graph with six edges,
+no isolated vertices and minimum degree two is a six-cycle or
+$K_{2,3}$. The latter is impossible since two distinct grid vertices
+have at most two common neighbors. Cutting across any used grid edge
+now shows that exactly two squares contain it. This would make $B$
+a binary cycle.
+
+\subsection*{Excluding width three}
+There are at most six horizontal squares. Write $H_t$ for the
+horizontal chain at level $t$, translated to the three-dimensional
+base, with its coefficients from the given relation over $\mathbb F_p$.
+Write $S_t=\sum_{i=0}^tH_i$. Then $\bd S_3=0$ and the section
+over level $t$ is the support of $\bd S_t$ for $0\le t<3$.
+This follows by summing the edge equations through level $t$.
+Conversely, binary horizontal layers whose sum is a cycle give a
+binary cycle in four dimensions by putting in the vertical squares
+prescribed by their successive prefix boundaries. The boundary
+equations on vertical edges follow from $\bd^2=0$.
+
+If $S_3\ne0$, its support consists of the six faces of a single
+3-cube. Indeed, each nonempty line of cubes of a filling has at
+least two nonzero boundary faces normal to that line. Six faces
+allow only one nonempty line per axis, hence just one cube. All
+six horizontal squares have distinct projections. Take all of them
+over $\F$. At each projected edge the two incident coefficients
+cancel in the full sum. The band between their occurrence levels
+is present in $B$, so these binary layers give a forbidden cycle.
+
+If $S_3=0$, each projection occurs at least twice. A single active
+projection in a prefix gives a four-edge section, and zero gives
+an empty one. Thus there must be two or three distinct projections.
+With two projections, both coefficients are active at every cut.
+Both faces occur at each extreme layer. Take these four faces over
+$\F$ and join the unshared edges across all three levels. This gives
+a binary cycle contained in $B$.
+
+With three projections, each occurs twice. Its cumulative coefficient
+is a nonzero constant on the interval of cuts between its two
+occurrences, and zero elsewhere. Select both copies of projection $i$
+with a binary variable $x_i$. For a vertical square missing from $B$,
+we need the sum of the active incident variables to vanish. If no
+edge belongs to all three projections, take all variables equal to
+one. A missing square cannot have exactly one active incident face,
+by the nonzero coefficients over $\mathbb F_p$.
+
+If three squares share an edge, no other edge is shared by a pair.
+The only constraints come from cuts where that common edge is
+missing. In the matrix of these constraints each column consists of
+an interval of ones, possibly empty. The nonzero coefficients over
+$\mathbb F_p$, with fixed incidence signs absorbed, give a kernel
+vector. Every square minor is $0$ or $\pm1$. To see this, subtract
+successive rows from bottom to top in the minor. Each column now
+has at most one entry of each sign. Expand along a column with
+at most one nonzero, or use zero column sums when every column has
+two. The ranks modulo $p$ and modulo two therefore agree. A nonzero
+binary solution supplies the desired binary cycle, a contradiction.
+
+\subsection*{The remaining supports}
+Choose a longest axis of least vertical cost among those tied.
+The bounds below follow from the total cost $2m\le48$, the six per
+cut and the four horizontal end faces. Here we count supports,
+without specifying any coefficients.
+\begin{center}
+\small
+\begin{tabular}{@{}crrrr@{}}
+\toprule
+Box & Vertical bound & Assembled & All cuts pass & Independent over $\F$\\
+\midrule
+1111 & 12 & 1,439 & 1,379 & 0\\
+1112 & 20 & 30,090 & 29,817 & 0\\
+1122 & 18 & 124,180 & 18,532 & 0\\
+1222 & 14 & 295,165 & 4,040 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+A horizontal layer cannot contain a nonempty binary cycle. List
+all remaining layers, using at most ten faces in either end and
+eight in the middle. Indeed height two costs at least twelve
+vertical squares and each end needs at least two horizontal ones.
+For height one there are only six possible faces per layer.
+An end section must contain each edge covered once in its layer
+and be contained in the set of covered edges. Enumerate all such
+masks of size at least six having no degree-one vertex.
+
+At height one use the same section for both ends. At height two
+let $a,b$ be the two masks. The middle layer must cover every
+edge of the symmetric difference $a\mathbin\triangle b$, and each of its singly covered
+edges must belong to $a\cup b$. Otherwise some row has a single
+incidence. These necessary tests allow arbitrary higher multiplicities.
+To remove reversal of the vertical axis, order the section masks
+numerically and break ties by ordering the two end layers. Keep the
+assemblies with $3\sum w_i\le m\le24$ within the vertical bound,
+then test the transverse cuts. Binary elimination gives the last
+column of the table. No possible $B$ remains. 
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:main}]
+Torsion forces a rank drop at some prime. The last column rules
+out the odd primes through size 24. In the remaining case,
+Sections~\ref{sec:computation} and~\ref{sec:equal} force equality
+and give precisely the orbit of the family in Section~\ref{sec:witness}.
+\end{proof}
+
+\section{Reproduction}\label{sec:repro}
+\noindent The accompanying \texttt{verify.py} checks file digests, the
+incidences, the signed walk and the orbit equality. With
+\texttt{--full} it repeats the four searches and compares their
+complete output. The computations use Python integers and the
+standard library. They are part of the proof. No formal proof
+assistant was used.
+
+\subsection*{Table of notation}
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Quantity & Meaning & First use\\
+\midrule
+$B,K_B,D_B$ & Family, complex and edge-square boundary & Section~\ref{sec:min}\\
+$m,w_i$ & Size and coordinate widths & Section~\ref{sec:cuts}\\
+$H_t,a,b$ & Horizontal layers and section masks & Section~\ref{sec:computation}\\
+$S_t$ & Sum of projected layers through level $t$ & Section~\ref{sec:odd}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Open problems}
+What is the least number of squares for a factor divisible by three?
+Our last search stops at 24 because its binary independence test
+uses the full classification up to that size. Is the answer in
+higher ambient dimensions still 24 for nonzero torsion? The
+three-dimensional filling used on the horizontal layers need not
+exist in the same form. What happens for unit cubes in place of
+squares? Their sections are no longer graphs. Can one replace the
+finite calculations by a geometric proof? Even the case of all
+eight sections of length six leaves many ways of joining their
+fillings. Finally, what is the minimum of
+$4\rank_{\Q}D_B-2\wt B$ among families with even torsion?
+Our example gives 48. Adding a dependent face can decrease this
+quantity, so the minimum support argument does not answer this question.
+
+\section*{Acknowledgments}
+This work forms part of the mathematical research program using
+\href{https://github.com/yspennstate/math-brain-public}{Math Brain}
+and the \href{https://github.com/yspennstate/brain-framework-public}{Brain framework}.
+The question arose in the study of arithmetic effects in lattice
+gauge models.
+
+\section*{Funding}
+The author's research program has received support from the European
+Research Council (ERC) under the European Union's Horizon Europe
+research and innovation program (grant agreement No.~101041711),
+Convex Nexus Capital, the Israel Science Foundation (grant 4101/25),
+and Axia through the BRAG Research Partnership. Google Cloud has
+provided computational resources to the program through its education
+credits program (credit 530550103). The checks reported here ran locally.
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management
+role there.
+
+\section*{Code and data availability}
+The source package provides the lists of squares, exact enumeration
+programs, output masks, test records and reproduction instructions.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+The author directed the research program. OpenAI Codex sessions
+including a GPT-6 session developed the proofs, wrote the
+manuscript and implemented the calculations. Two sessions found
+congruent examples and established the lower bound for even torsion
+by separate computations. One supplied the equality classification.
+The other checked it and developed the odd-prime argument. Additional
+sessions checked individual cases. These checks are internal. Details
+of the contributions and their verification are recorded in
+\texttt{PROVENANCE.md} and \texttt{AUDIT.md}.
+
+\begin{thebibliography}{9}
+\bibitem{DHV} J.~P.~D\'iaz, G.~Hinojosa and A.~Verjovsky,
+\emph{Topological surfaces as gridded surfaces in geometrical spaces},
+\href{https://arxiv.org/abs/1703.06944}{arXiv:1703.06944}, 2017.
+\bibitem{Hatcher} A.~Hatcher,
+\href{https://pi.math.cornell.edu/~hatcher/AT/AT.pdf}{\emph{Algebraic Topology}},
+Cambridge University Press, 2002.
+\bibitem{Putman} A.~Putman,
+\href{https://academicweb.nd.edu/~andyp/notes/ClassificationSurfacesLong.pdf}{\emph{The classification of surfaces}},
+expository notes.
+\end{thebibliography}
+\end{document}

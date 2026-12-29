@@ -1,0 +1,62 @@
+[
+  {
+    "side": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "counts": {
+      "pairs": 168,
+      "interiors": 168,
+      "assembled": 1439,
+      "passes": 1379
+    },
+    "examples": []
+  },
+  {
+    "side": [
+      1,
+      1,
+      1,
+      2
+    ],
+    "counts": {
+      "pairs": 7601,
+      "interiors": 14182,
+      "assembled": 30090,
+      "passes": 29817
+    },
+    "examples": []
+  },
+  {
+    "side": [
+      1,
+      1,
+      2,
+      2
+    ],
+    "counts": {
+      "pairs": 189522,
+      "interiors": 68552,
+      "assembled": 124180,
+      "passes": 18532
+    },
+    "examples": []
+  },
+  {
+    "side": [
+      1,
+      2,
+      2,
+      2
+    ],
+    "counts": {
+      "pairs": 48714,
+      "interiors": 155682,
+      "assembled": 295165,
+      "passes": 4040
+    },
+    "examples": []
+  }
+]
